@@ -11,6 +11,8 @@ processed correctly. Particularly, they have incorrect timestamps. Fix this.
  * Fix symlink handling.
 
 ## FUSE / Dokan map
+The table bellow describe the approximate mapping required if you attempt to port your FUSE application manually without Dokan Fuse.
+
 | FUSE | Dokan |
 |---|---|
 | fuse_operations::mknod <br /> fuse_operations::create <br /> fuse_operations::open <br /> fuse_operations::mkdir <br /> fuse_operations::opendir | DOKAN_OPERATIONS::CreateFile <br /> DOKAN_OPERATIONS::OpenDirectory |
