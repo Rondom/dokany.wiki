@@ -27,3 +27,4 @@ processed correctly. Particularly, they have incorrect timestamps. Fix this.
 | fuse_operations::truncate <br /> fuse_operations::ftruncate | DOKAN_OPERATIONS::SetEndOfFile |
 | fuse_operations::lock | DOKAN_OPERATIONS::LockFile <br /> DOKAN_OPERATIONS::UnlockFile |
 | fuse_operations::chmod <br /> fuse_operations::chown | ~~DOKAN_OPERATIONS::SetFileSecurity~~ |
+| fuse_operations::statfs | DOKAN_OPERATIONS::GetDiskFreeSpace <br /> DOKAN_OPERATIONS::GetVolumeInformation |
