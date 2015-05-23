@@ -6,5 +6,5 @@
  * [FUSE to Dokan](wiki/FUSE)
 
 # Dokan Development
-[How to build](wiki/Build)
-[Unsupported features](wiki/Unsupported)
+ * [How to build](wiki/Build)
+ * [Unsupported features](wiki/Unsupported)
