@@ -13,6 +13,11 @@ processed correctly. Particularly, they have incorrect timestamps. Fix this.
 ## FUSE / Dokan map
 | FUSE | Dokan |
 |---|---|
-| fuse_operations::mknod <br /> fuse_operations::create | DOKAN_OPERATIONS::CreateFile |
-| fuse_operations::open | DOKAN_OPERATIONS::CreateFile <br /> DOKAN_OPERATIONS::OpenDirectory |
-| fuse_operations::release <br /> fuse_operations::CloseFile | DOKAN_OPERATIONS:: |
+| fuse_operations::mknod <br /> fuse_operations::create <br /> fuse_operations::open <br /> fuse_operations::mkdir <br /> fuse_operations::opendir | DOKAN_OPERATIONS::CreateFile <br /> DOKAN_OPERATIONS::OpenDirectory |
+| fuse_operations::CloseFile | DOKAN_OPERATIONS::CloseFile |
+| fuse_operations::release <br /> fuse_operations::releasedir | DOKAN_OPERATIONS::Cleanup |
+| fuse_operations::read | DOKAN_OPERATIONS::ReadFile |
+| fuse_operations::write | DOKAN_OPERATIONS::WriteFile |
+| fuse_operations::flush | DOKAN_OPERATIONS::FlushFileBuffers |
+| fuse_operations::readdir | DOKAN_OPERATIONS::FindFiles |
+| fuse_operations::utimens | DOKAN_OPERATIONS::SetFileAttributes |
