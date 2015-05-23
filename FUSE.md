@@ -10,4 +10,9 @@ processed correctly. Particularly, they have incorrect timestamps. Fix this.
  * Try to emulate Unix permissions using Windows ACLs.
  * Fix symlink handling.
 
-## FUSE to Dokan function mapping
+## FUSE / Dokan map
+| FUSE | Dokan |
+|---|---|
+| fuse_operations::mknod <br /> fuse_operations::create | DOKAN_OPERATIONS::CreateFile |
+| fuse_operations::open | DOKAN_OPERATIONS::CreateFile <br /> DOKAN_OPERATIONS::OpenDirectory |
+| fuse_operations::release <br /> fuse_operations::CloseFile | DOKAN_OPERATIONS:: |
