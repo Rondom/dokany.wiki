@@ -28,7 +28,7 @@ should return -2( -1 * ERROR_FILE_NOT_FOUND).
 
 The last parameter of each function is a DOKAN_FILE_INFO structure :
 
-```
+```C
    typedef struct _DOKAN_FILE_INFO {
 
        ULONG64 Context;
@@ -56,7 +56,7 @@ follows:
   * IsDirectory : determine if the opened file is a directory, see
   exceptions bellow.
 
-```
+```C
    int (*CreateFile) (
        LPCWSTR,      // FileName
        DWORD,        // DesiredAccess
@@ -87,7 +87,7 @@ CreateFile should return ERROR_ALREADY_EXISTS (183) when the
 CreationDisposition is CREATE_ALWAYS or OPEN_ALWAYS and the file under
 question has already existed.
 
-```
+```C
    int (*Cleanup) (
        LPCWSTR,      // FileName
        PDOKAN_FILE_INFO);
@@ -109,7 +109,7 @@ or ReadFile function may be invoked after Cleanup in order to complete
 the I/O operations. The file system application should also properly
 work in this case.
 
-```
+```C
    int (*FindFiles) (
        LPCWSTR,           // PathName
        PFillFindData,     // call this function with PWIN32_FIND_DATAW
@@ -140,7 +140,7 @@ exported by the Dokan library (dokan.dll) can be used to process
 wildcard matching.
 
 ## Mounting
-```
+```C
    #define DOKAN_OPTION_DEBUG       1 // ouput debug message
    #define DOKAN_OPTION_STDERR      2 // ouput debug message to stderr
    #define DOKAN_OPTION_ALT_STREAM  4 // use alternate stream
@@ -197,7 +197,7 @@ Dokan options are as follows:
 If the mount operation succeeded, the return value is DOKAN_SUCCESS,
 otherwise, the following error code is returned.
 
-```
+```C
    #define DOKAN_SUCCESS                0
    #define DOKAN_ERROR                 -1 /* General Error */
    #define DOKAN_DRIVE_LETTER_ERROR    -2 /* Bad Drive letter */
