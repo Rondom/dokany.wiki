@@ -51,11 +51,9 @@ follows:
   store values that are constant in a file access session (the period
   from CreateFile to CloseFile) such as file handle, etc.
 
-  DokanContext : reserved. Used by Dokan library.
-
-  ProcessId : Process ID of the process that opened the file.
-
-  IsDirectory : determine if the opened file is a directory, see
+  * DokanContext : reserved. Used by Dokan library.
+  * ProcessId : Process ID of the process that opened the file.
+  * IsDirectory : determine if the opened file is a directory, see
   exceptions bellow.
 
 ```
@@ -177,22 +175,22 @@ different execution contexts.
 
 Dokan options are as follows:
 
-  Version :
+ * Version :
     The version of Dokan library. You have to set a supported version.
     Dokan library may change the behavior based on this version number.
     ie. 530 (Dokan 0.5.3)
-  ThreadCount :
+ * ThreadCount :
     The number of threads internally used by the Dokan library.
     If this value is set to 0, the default value will be used.
     When debugging the file system, file system application should
     set this value to 1 to avoid nondeterministic behaviors of
     multithreading.
-  Options :
+ * Options :
     A Combination of DOKAN_OPTION_* constants.
-  GlobalContext :
+ * GlobalContext :
     Your filesystem can use this variable to store a mount specific
     structure.
-  MountPoint :
+ * MountPoint :
     A mount point. Either a "M:\" drive letter or a "C:\mount\dokan" directory
     (needs to be empty) in NTFS.
 
