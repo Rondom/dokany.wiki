@@ -7,3 +7,4 @@
 
 # Dokan Development
 [How to build](wiki/Build)
+[Unsupported features](wiki/Unsupported)
