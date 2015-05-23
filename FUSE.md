@@ -22,11 +22,11 @@ The table bellow describe the approximate mapping required if you attempt to por
 | fuse_operations::flush | DOKAN_OPERATIONS::FlushFileBuffers |
 | fuse_operations::readdir | DOKAN_OPERATIONS::FindFiles |
 | fuse_operations::utimens | DOKAN_OPERATIONS::SetFileAttributes |
-| fuse_operations::access | ~~DOKAN_OPERATIONS::GetFileSecurity~~ |
+| fuse_operations::access | DOKAN_OPERATIONS::GetFileSecurity |
 | fuse_operations::unlink | DOKAN_OPERATIONS::DeleteFile |
 | fuse_operations::rmdir | DOKAN_OPERATIONS::DeleteDirectory |
 | fuse_operations::rename | DOKAN_OPERATIONS::MoveFile |
 | fuse_operations::truncate <br /> fuse_operations::ftruncate | DOKAN_OPERATIONS::SetEndOfFile |
 | fuse_operations::lock | DOKAN_OPERATIONS::LockFile <br /> DOKAN_OPERATIONS::UnlockFile |
-| fuse_operations::chmod <br /> fuse_operations::chown | ~~DOKAN_OPERATIONS::SetFileSecurity~~ |
+| fuse_operations::chmod <br /> fuse_operations::chown | DOKAN_OPERATIONS::SetFileSecurity |
 | fuse_operations::statfs | DOKAN_OPERATIONS::GetDiskFreeSpace <br /> DOKAN_OPERATIONS::GetVolumeInformation |
