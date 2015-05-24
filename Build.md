@@ -1,4 +1,4 @@
-## Build the driver, library and tools
+## Build the driver, libraries and tools
  * Clone git repository with `git clone https://github.com/dokan-dev/dokany.git`
  * Download [Visual Studio 2013 and WDK 8.1 Update](https://msdn.microsoft.com/en-us/windows/hardware/gg454513.aspx) then install both, Visual Studio first.
  * Navigate to *dokany* folder and open *dokan.sln* solution file with Visual Studio.
