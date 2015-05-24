@@ -1,6 +1,7 @@
 # Dokan Wiki
- * [Installation](wiki/Installation)
- * [Dokan API](wiki/API)
- * [FUSE to Dokan](wiki/FUSE)
- * [How to build](wiki/Build)
- * [Unsupported list](wiki/Unsupported)
+ * [Installation](Installation)
+ * [Dokan API](API)
+ * [FUSE to Dokan](FUSE)
+ * [How to build](Build)
+ * [Unsupported list](Unsupported)
+ * [Alternatives](Alternatives)
