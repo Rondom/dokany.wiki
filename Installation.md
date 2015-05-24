@@ -27,7 +27,7 @@ You can use Add/Remove programs in Control Panel to uninstall Dokan.
 It is required to restart your computer after uninstallation.
 
 ## Manual installation
-After [build](wiki/Build) resulting binaries files are located on *Win32* and *x64* folders.
+After [build](wiki/Build), resulting binaries files are located on *Win32* and *x64* folders.
  * First, copy the driver file *dokan.sys* to `%WINDIR%\system32\drivers`. The driver file is specific to a Windows installation, for Windows 8.1 64-bit you will have to copy the file `x64\Win8.1Release\dokan.sys` for instance.
  * Then copy Dokan Library *dokan.dll* from `x64\Release` to `%WINDIR%\system32` so it can be called globally by any application (otherwise you will have to put it side-by-side to your application).
  * Move to `x64\Release`, then install Dokan services with `dokanctl.exe /i a`. This will install the Dokan driver service and Dokan mounter service ; it is similar to `dokanctl.exe /i d` and `dokanctl.exe /i s`.
