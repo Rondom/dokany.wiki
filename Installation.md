@@ -6,6 +6,8 @@ libraries. The detailed list of files installed is as follows:
 ### System global
  * **SystemFolder\dokan.dll**
    Dokan user mode library
+ * **SystemFolder\dokannp.dll**
+   Dokan Network Provider
  * **SystemFolder\drivers\dokan.sys**
    Dokan File System Driver
 
@@ -29,6 +31,7 @@ It is required to restart your computer after uninstallation.
 ## Manual installation
 After [build](Build), resulting binaries files are located on *Win32* and *x64* folders.
  * First, copy the driver file *dokan.sys* to `%WINDIR%\system32\drivers`. The driver file is specific to a Windows installation, for Windows 8.1 64-bit you will have to copy the file `x64\Win8.1Release\dokan.sys` for instance.
- * Then copy Dokan Library *dokan.dll* from `x64\Release` to `%WINDIR%\system32` so it can be called globally by any application (otherwise you will have to put it side-by-side to your application).
+ * Then copy Dokan Library *dokan.dll* and Dokan Network Provider *dokannp.dll* from `x64\Release` to `%WINDIR%\system32` so it can be called globally by any application (otherwise you will have to put it side-by-side to your application).
  * Move to `x64\Release`, then install Dokan services with `dokanctl.exe /i a`. This will install the Dokan driver service and Dokan mounter service ; it is similar to `dokanctl.exe /i d` and `dokanctl.exe /i s`.
+ * Run `dokanctl.exe /i n`. this will register the Dokan Network Provider.
  * Develop your file system and [mount it](API#mounting).
