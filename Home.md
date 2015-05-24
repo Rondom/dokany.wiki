@@ -3,4 +3,4 @@
  * [Dokan API](API)
  * [FUSE to Dokan](FUSE)
  * [How to build](Build)
- * [Unsupported list](Unsupported)
+ * [Unsupported list and Alternatives](Unsupported)
