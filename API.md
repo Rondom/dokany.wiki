@@ -226,6 +226,10 @@ mounted.
 User may use DokanCtl to unmount file system like this:
    > dokanctl.exe /u DriveLetter
 
+## Network Provider
+If mounting is done with DOKAN_OPTION_NETWORK, you have to use Dokan Network Provider to work correctly.
+This file *must* be copied to `%WINDIR%\system32` and you can register the provider on your system with `dokanctl.exe /i n` command.
+
 ## Misc
 If there are bugs in Dokan library or file system applications which
 use the library, you will get the Windows blue screen. Therefore, it
