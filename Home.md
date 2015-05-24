@@ -4,4 +4,3 @@
  * [FUSE to Dokan](FUSE)
  * [How to build](Build)
  * [Unsupported list](Unsupported)
- * [Alternatives](Alternatives)
