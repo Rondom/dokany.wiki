@@ -29,7 +29,7 @@ Before file access operations (listing directory, reading file
 attributes, ...), file creation functions (OpenDirectory, CreateFile,
 ...) are always invoked. On other hand, the function Cleanup always
 get called by the Dokan file system driver when the file is closed by
-the CloseFile Windows API.  Each function should return 0 when the
+the CloseHandle Windows API.  Each function should return 0 when the
 operation succeeded, otherwise it should return a negative value
 represents error code. The error codes are negated Windows System
 Error Codes. For example, when CreateFile can't open a file, you
@@ -52,7 +52,7 @@ Each file handle from user mode is associated with a DOKAN_FILE_INFO
 struct. Hence, the content of the struct does not change if the same
 file handle is used. The struct is created when the file is opened by
 CreateFile system call and destroyed when the file is closed (by
-CloseFile system call).  The meaning of each field in the struct is as
+CloseHandle system call).  The meaning of each field in the struct is as
 follows:
 
   Context : a specific value assigned by the file system
@@ -107,16 +107,16 @@ question has already existed.
 ```
 
 Cleanup is invoked when the function CloseHandle in Windows API is
-executed. If the file system application stored file handle in the
+executed. If the file system application stored a file handle in the
 Context variable when the function CreateFile is invoked, this should
 be closed in the Cleanup function, not in CloseFile function. If the
-user application calls CloseHandle and subsequently open the same
+user application calls CloseHandle and subsequently opens the same
 file, the CloseFile function of the file system application may not be
-invoked before the CreateFile API is called. This may cause sharing
-violation error.  Note: when user uses memory mapped file, WriteFile
-or ReadFile function may be invoked after Cleanup in order to complete
-the I/O operations. The file system application should also properly
-work in this case.
+invoked before the CreateFile API is called. This may cause a sharing
+violation error.  Note: when applications make use of memory mapped
+files, WriteFile or ReadFile functions may be invoked after Cleanup in
+order to complete the I/O operations. The file system application
+should also properly work in this case.
 
 ```C
    int (*FindFiles) (
@@ -176,7 +176,7 @@ As stated above, the file system can be mounted by invoking DokanMain
 function. The function blocks until the file system is unmounted. File
 system applications should fill DokanOptions with options for Dokan
 runtime library and DokanOperations with function pointers for file
-system operations (such as CreateFile, ReadFile, CloseHandle, ...)
+system operations (such as CreateFile, ReadFile, CloseFile, ...)
 before passing these parameters to DokanMain function.  Functions in
 DokanOperations structure need to be thread-safe, because they are
 called in several threads (not the thread invoked DokanMain) with
