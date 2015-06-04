@@ -2,6 +2,7 @@
  * FSCTL
 
 # Unsupported operating systems
+ * **Windows Vista** Compatible with Dokan version <= 0.6.0
  * **Windows XP** Compatible with Dokan version <= 0.6.0
  * **Windows 2000**
 
