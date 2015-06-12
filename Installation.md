@@ -32,7 +32,7 @@ It is required to restart your computer after uninstallation.
 After [build](Build), resulting binaries files are located on *Win32* and *x64* folders.
  * First, copy the driver file *dokan.sys* to `%WINDIR%\system32\drivers`. The driver file is specific to a Windows installation, for Windows 8.1 64-bit you will have to copy the file `x64\Win8.1Release\dokan.sys` for instance.
  * Then copy Dokan Library *dokan.dll* and Dokan Network Provider *dokannp.dll* from `x64\Release` to `%WINDIR%\system32` so it can be called globally by any application (otherwise you will have to put it side-by-side to your application).
- * To run dokan, you will need Packages redistribuables Visual C++. If you have build with Visual Studio 2013, you can download it [here](https://www.microsoft.com/fr-fr/download/details.aspx?id=40784)
+ * To run dokan, you will need Packages redistribuables Visual C++. If you have build with Visual Studio 2013, you can download it [here](https://www.microsoft.com/fr-fr/download/details.aspx?id=40784).
  * Move to `x64\Release`, then install Dokan services with `dokanctl.exe /i a`. This will install the Dokan driver service and Dokan mounter service ; it is similar to `dokanctl.exe /i d` and `dokanctl.exe /i s`.
 
 Alternatively for Dokan driver service you can use *sc* command:
