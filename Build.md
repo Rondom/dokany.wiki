@@ -6,7 +6,7 @@
  * All drivers, libraries and tools will be compiled. You can [install them](Installation#manual-installation).
 
 ## Build the installer
- * Download and install [NSIS](http://nsis.sourceforge.net/Download) (Nullsoft Scriptable Install System)
+ * Download and install [NSIS 3.x](http://nsis.sourceforge.net/Download) (Nullsoft Scriptable Install System)
  * Navigate to *dokany\dokan_install* folder and right click on *install.nsi*, then select **Compile NSIS Script**.
  * Install file will be generated to *DokanInstall_x.x.x.exe*.
 
