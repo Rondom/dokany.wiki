@@ -24,6 +24,7 @@ Run this command to enable debug mode:
 
 ##### Dokan sys
 You need to run this command at launch of Dokan (or Windows boot).
+
 `dokanctl.exe /d 9`
 
 #### Get logs
