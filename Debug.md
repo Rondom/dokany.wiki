@@ -13,7 +13,7 @@ We will need to enable DbgPrint Output into Windows and dokan sys.
 
 ##### Windows
 Open (or add, if it's not already there) the key "HKLM\SYSTEM\CCS\Control\Session Manager\Debug Print Filter".
-Under this key, create a  value with the name "IHVDRIVER"  Set the value of this key equal to the DWORD value f.
+Under this key, create a  value with the name "IHVDRIVER"  Set the value of this key equal to the DWORD value d.
 
 You must reboot for these changes to take effect.
 
@@ -33,3 +33,8 @@ Download DbgView from Technet [here](https://technet.microsoft.com/en-us/library
 Enable kernel output with ctrl + K.
 
 You should now be able to see DokanFS output !
+
+#### Crash Report
+After a BSOD, a crash dump is going to be create.
+This file hold all the information of the crash and very helpful for debugging the driver.
+To get the crash report, you need to open the report with [WinDbg](https://msdn.microsoft.com/en-us/library/windows/hardware/ff551063%28v=vs.85%29.aspx) and run thecommand `!analyze -v`.
