@@ -14,7 +14,8 @@ We will need to enable DbgPrint Output into Windows and dokan sys.
 ##### Windows
 Open (or add, if it's not already there) the key "HKLM\SYSTEM\CCS\Control\Session Manager\Debug Print Filter".
 Under this key, create a  value with the name "DEFAULT"  Set the value of this key equal to the DWORD value f.
-Then you need to reboot.
+
+You must reboot for these changes to take effect.
 
 https://www.osronline.com/article.cfm?article=295
 
