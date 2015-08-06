@@ -18,14 +18,14 @@ Then you need to reboot.
 
 https://www.osronline.com/article.cfm?article=295
 
-Run this command to enable debug:
+Run this command to enable debug mode:
 
 `bcdedit -debug on`
 
 ##### Dokan sys
 `dokanctl.exe /d 9`
 
-#### Read logs
+#### Get logs
 Download DbgView from Technet [here](https://technet.microsoft.com/en-us/library/bb896647.aspx).
 Enable kernel output with ctrl + K.
 
