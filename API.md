@@ -179,7 +179,7 @@ runtime library and DokanOperations with function pointers for file
 system operations (such as CreateFile, ReadFile, CloseFile, ...)
 before passing these parameters to DokanMain function.  Functions in
 DokanOperations structure need to be thread-safe, because they are
-called in several threads (not the thread invoked DokanMain) with
+called in several threads (not the thread invoking DokanMain) with
 different execution contexts.
 
 Dokan options are as follows:
@@ -190,12 +190,12 @@ Dokan options are as follows:
     ie. 530 (Dokan 0.5.3)
  * ThreadCount :
     The number of threads internally used by the Dokan library.
-    If this value is set to 0, the default value will be used.
+    If this value is set to 0, default value will be used.
     When debugging the file system, file system application should
     set this value to 1 to avoid nondeterministic behaviors of
     multithreading.
  * Options :
-    A Combination of DOKAN_OPTION_* constants.
+    A bitwise-or combination of DOKAN_OPTION_* constants.
  * GlobalContext :
     Your filesystem can use this variable to store a mount specific
     structure.
@@ -203,31 +203,31 @@ Dokan options are as follows:
     A mount point. Either a "M:\" drive letter or a "C:\mount\dokan" directory
     (needs to be empty) in NTFS.
 
-If the mount operation succeeded, the return value is DOKAN_SUCCESS,
-otherwise, the following error code is returned.
+If the mount operation succeeds the return value is DOKAN_SUCCESS,
+otherwise following error code is returned.
 
 ```C
    #define DOKAN_SUCCESS                0
    #define DOKAN_ERROR                 -1 /* General Error */
    #define DOKAN_DRIVE_LETTER_ERROR    -2 /* Bad Drive letter */
    #define DOKAN_DRIVER_INSTALL_ERROR  -3 /* Can't install driver */
-   #define DOKAN_START_ERROR           -4 /* Driver something wrong */
+   #define DOKAN_START_ERROR           -4 /* Driver says something is wrong */
    #define DOKAN_MOUNT_ERROR           -5 /* Can't assign a drive letter or mount point */
    #define DOKAN_MOUNT_POINT_ERROR     -6 /* Mount point is invalid */
 ```
 
 ## Unmounting
 File system can be unmounted by calling the function DokanUnmount or
-DokanRemoveMountPoint.  In most cases when the programs or shells use
-the file system hang, unmount operation will solve the problems by
-bringing the system to the previous state when the file system is not
+DokanRemoveMountPoint.  In most cases when the programs or shells using
+the file system hang, unmount operation will solve the problem by
+bringing the system to a previous state when the file system was not
 mounted.
 
-User may use DokanCtl to unmount file system like this:
+User may use command line to unmount file system like this:
    > dokanctl.exe /u DriveLetter
 
 ## Network Provider
-If mounting is done with DOKAN_OPTION_NETWORK, you have to use Dokan Network Provider to work correctly.
+If mounting is done with DOKAN_OPTION_NETWORK, you need Dokan Network Provider for it to work correctly.
 This file *must* be copied to `%WINDIR%\system32` and you can register the provider on your system with `dokanctl.exe /i n` command.
 
 Without this [Network Provider](https://msdn.microsoft.com/en-us/library/windows/desktop/aa378776%28v=vs.85%29.aspx), Windows Explorer will not handle well Virtual drives mounted as network share.
