@@ -1,6 +1,6 @@
 # Dokan API
 ## API Wrapping
-The following C/C++ API describe in this page was wrapped in several languages so you don't have to do it again if developing in a high level language. See the list bellow:
+The following C/C++ API described on this page was wrapped in several languages so you don't have to do it again if developing in a high level language. See the list bellow:
  * [DotNet](https://github.com/dokan-dev/dokan-dotnet)
  * [Java](https://github.com/dokan-dev/dokan-java)
  * [Delphi](https://github.com/dokan-dev/dokan-delphi)
@@ -8,13 +8,13 @@ The following C/C++ API describe in this page was wrapped in several languages s
  * [FUSE](FUSE)
 
 ## How to create your file systems
-To create file system, an application needs to implement functions in
+To create a file system, an application needs to implement functions in
 DOKAN_OPERATIONS structure (declared in dokan.h). Once implemented,
 you can invoke DokanMain function with DOKAN_OPERATIONS as parameter
 in order to mount the file system. The semantics of functions in
-DOKAN_OPERATIONS is just similar to Windows APIs with the same
+DOKAN_OPERATIONS are similar to corresponding Windows APIs with the same
 name. The parameters for these functions are therefore the same as for
-the counterpart Windows APIs. These functions are called from many
+their counterpart Windows APIs. These functions are called from many
 threads so they need to be thread-safe, otherwise many problems may
 occur.
 
@@ -25,15 +25,15 @@ These functions are typically invoked in this sequence:
 3. Cleanup
 4. CloseFile
 
-Before file access operations (listing directory, reading file
+Before file access operations (listing directory entries, reading file
 attributes, ...), file creation functions (OpenDirectory, CreateFile,
 ...) are always invoked. On other hand, the function Cleanup always
-get called by the Dokan file system driver when the file is closed by
+gets called by the Dokan file system driver when the file is closed by
 the CloseHandle Windows API.  Each function should return 0 when the
-operation succeeded, otherwise it should return a negative value
-represents error code. The error codes are negated Windows System
+operation succeeds, otherwise it should return a negative value
+that represents error code. The error codes are negated Windows System
 Error Codes. For example, when CreateFile can't open a file, you
-should return -2( -1 * ERROR_FILE_NOT_FOUND).
+should return -2 or -ERROR_FILE_NOT_FOUND.
 
 The last parameter of each function is a DOKAN_FILE_INFO structure :
 
@@ -51,11 +51,11 @@ The last parameter of each function is a DOKAN_FILE_INFO structure :
 Each file handle from user mode is associated with a DOKAN_FILE_INFO
 struct. Hence, the content of the struct does not change if the same
 file handle is used. The struct is created when the file is opened by
-CreateFile system call and destroyed when the file is closed (by
-CloseHandle system call).  The meaning of each field in the struct is as
+CreateFile system call and destroyed when the file is closed by
+CloseHandle system call. The meaning of each field in the struct is as
 follows:
 
-  Context : a specific value assigned by the file system
+  Context : an arbitrary value assigned by the file system
   application. File system application can freely use this variable to
   store values that are constant in a file access session (the period
   from CreateFile to CloseFile) such as file handle, etc.
@@ -90,7 +90,7 @@ the current operation acts on a directory. If the value is FALSE and
 the current operation is not acting on a directory, the programmers
 should not change the variable. Note that setting the variable to TRUE
 when a directory is accessed is very important for the Dokan
-library. If it is not correctly set, the library does not know the
+library. If it is not set correctly, the library does not know the
 operation is acting on a directory and many problems may occur.
 CreateFile should return ERROR_ALREADY_EXISTS (183) when the
 CreationDisposition is CREATE_ALWAYS or OPEN_ALWAYS and the file under
