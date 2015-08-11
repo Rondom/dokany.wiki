@@ -11,8 +11,8 @@
  * Install file will be generated to *DokanInstall_x.x.x.exe*.
 
 ## Signing
-Signing of user mode files is optional and can be done by any code-signing certificate. It is still recommended as few antivirus or company security policy will not allow unsigned file deployment.
+Signing of user mode files is optional and can be done by any code-signing certificate. It is still recommended as few antivirus programs and company security policies will not allow unsigned file deployment.
 
-Signing of kernel mode files (.sys driver files) become mandatory on recent Windows operating system and must be done by a kernel code-signing certificate. On development machine, you can disable this driver signing verification following [this procedure](https://msdn.microsoft.com/en-us/library/windows/hardware/ff547565(v=vs.85).aspx).
+Signing of kernel mode files (.sys driver files) became mandatory on recent Windows systems and must be done by a kernel code-signing certificate. On development machine, you can disable this driver signing verification by following [this procedure](https://msdn.microsoft.com/en-us/library/windows/hardware/ff547565(v=vs.85).aspx).
 
 If you don't want to purchase a kernel code-signing certificate, you can [download](https://github.com/dokan-dev/dokany/releases) and use released signed binaries version of Dokan.
