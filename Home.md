@@ -4,5 +4,5 @@
  * [Dokan API](API)
  * [FUSE to Dokan](FUSE)
  * [How to build](Build)
- * [Use Mirror exemple](Use Mirror exemple)
+ * [How to Debug Dokan](https://github.com/dokan-dev/dokany/wiki/How-to-Debug-Dokan)
  * [Unsupported list and Alternatives](Unsupported)
