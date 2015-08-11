@@ -1,6 +1,6 @@
 ## Dokan FUSE
 Dokan Fuse is a wrapper library that makes Dokan compatible with FUSE API.
-Now available by default on main source repository and installers, Dokan Fuse come from an original work of Alex Besogonov, fuse4win project.
+Now available by default in main source repository and installers, Dokan Fuse comes from an original work of Alex Besogonov, fuse4win project.
 
 To use it, you only have to link with the static library *dokanfuse.lib*.
 
@@ -11,7 +11,7 @@ processed correctly. Particularly, they have incorrect timestamps. Fix this.
  * Fix symlink handling.
 
 ## FUSE / Dokan map
-The table bellow describe the approximate mapping required if you attempt to port your FUSE application manually without Dokan Fuse.
+The table bellow describes the approximate mapping required if you attempt to port your FUSE application manually without Dokan Fuse.
 
 | FUSE | Dokan |
 |---|---|
