@@ -8,7 +8,7 @@
 
 # Alternatives
 If anything above is critical for your project then you have only three solutions:
- * **Wait for it,** if you can. Check that the feature is already requested on [issue tracker](https://github.com/dokan-dev/dokany/issues) and watch it's progress.
+ * **Wait for it,** if you can. Ensure that the feature is already requested on [issue tracker](https://github.com/dokan-dev/dokany/issues) and watch it's progress.
  * **Do it yourself.** From our perspective that's the best option, because it will help everyone. However you will need some additional time and knowledge. Once complete don't forget to create a new [pull request](https://github.com/dokan-dev/dokany/pulls).
  * **Look for alternatives.** That's hard to say but sometimes you don't have the choice. Dokan is the only free, open source and maintained user mode file system driver library for Windows. However few technical tricks and commercial products exist, listed below.
 
