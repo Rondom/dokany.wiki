@@ -92,9 +92,9 @@ should not change the variable. Note that setting the variable to TRUE
 when a directory is accessed is very important for the Dokan
 library. If it is not set correctly, the library does not know the
 operation is acting on a directory and many problems may occur.
-CreateFile should return ERROR_ALREADY_EXISTS (183) when the
+CreateFile should return ERROR_ALREADY_EXISTS (183) (not a negative number) when the
 CreationDisposition is CREATE_ALWAYS or OPEN_ALWAYS and the file under
-question has already existed.
+question has already existed. 
 
 ```C
    int (*Cleanup) (
