@@ -55,15 +55,15 @@ CreateFile system call and destroyed when the file is closed by
 CloseHandle system call. The meaning of each field in the struct is as
 follows:
 
-  Context : an arbitrary value assigned by the file system
+  * Context : Arbitrary value assigned by the file system
   application. File system application can freely use this variable to
   store values that are constant in a file access session (the period
   from CreateFile to CloseFile) such as file handle, etc.
 
-  * DokanContext : reserved. Used by Dokan library.
+  * DokanContext : Reserved. Used internally by Dokan library. Never modify.
   * ProcessId : Process ID of the process that opened the file.
-  * IsDirectory : determine if the opened file is a directory, see
-  exceptions bellow.
+  * IsDirectory : Determines if the opened file is a directory, see
+  exceptions below. File system is responsible for it.
 
 ```C
    int (*CreateFile) (
