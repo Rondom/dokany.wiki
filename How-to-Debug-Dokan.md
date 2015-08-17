@@ -37,4 +37,4 @@ You should now be able to see DokanFS output !
 #### Crash Report (BSOD)
 After a BSOD, a crash dump is going to be create.
 This file hold all the information of the crash and very helpful for debugging the driver.
-To get the crash report, you need to open the report with [WinDbg](https://msdn.microsoft.com/en-us/library/windows/hardware/ff551063%28v=vs.85%29.aspx) and run thecommand `!analyze -v`.
+To get the crash report, you need to open the report with [WinDbg](https://msdn.microsoft.com/en-us/library/windows/hardware/ff551063%28v=vs.85%29.aspx) and run the command `!analyze -v`.
