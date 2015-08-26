@@ -30,3 +30,12 @@ The table bellow describes the approximate mapping required if you attempt to po
 | fuse_operations::lock | DOKAN_OPERATIONS::LockFile <br /> DOKAN_OPERATIONS::UnlockFile |
 | fuse_operations::chmod <br /> fuse_operations::chown | DOKAN_OPERATIONS::SetFileSecurity |
 | fuse_operations::statfs | DOKAN_OPERATIONS::GetDiskFreeSpace <br /> DOKAN_OPERATIONS::GetVolumeInformation |
+
+## Using FUSE in other languages
+| Language | Project |
+|---|---|
+| Python | [fusepy](https://github.com/terencehonles/fusepy) |
+| Node.JS | [fuse-bindings](https://github.com/mafintosh/fuse-bindings) |
+| Java | [fuse-jna](https://github.com/EtiennePerot/fuse-jna), [jnr-fuse](https://github.com/SerCeMan/jnr-fuse) |
+| Ruby | [rfusefs](https://github.com/lwoggardner/rfusefs) |
+| .NET (C#, VB.NET ...) | [mono-fuse](https://github.com/jonpryor/mono-fuse) |
