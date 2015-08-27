@@ -35,7 +35,7 @@ The table bellow describes the approximate mapping required if you attempt to po
 | Language | Project |
 |---|---|
 | Python | [fusepy](https://github.com/terencehonles/fusepy) |
-| Node.JS | [fuse-bindings](https://github.com/mafintosh/fuse-bindings) |
+| Javascript | [fuse-bindings](https://github.com/mafintosh/fuse-bindings), [fuse4js](https://github.com/bcle/fuse4js) |
 | Java | [fuse-jna](https://github.com/EtiennePerot/fuse-jna), [jnr-fuse](https://github.com/SerCeMan/jnr-fuse) |
 | Ruby | [rfusefs](https://github.com/lwoggardner/rfusefs) |
 | .NET (C#, VB.NET ...) | [mono-fuse](https://github.com/jonpryor/mono-fuse) |
