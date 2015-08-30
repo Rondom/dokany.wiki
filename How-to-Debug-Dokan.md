@@ -12,16 +12,12 @@ Debug output are only enable in debug build. You will need to build yourself the
 We will need to enable DbgPrint Output into Windows and dokan sys.
 
 ##### Windows
-Open (or add, if it's not already there) the key "HKLM\SYSTEM\CCS\Control\Session Manager\Debug Print Filter".
+As explain on [OSROnline](https://www.osronline.com/article.cfm?article=295), open (or add, if it's not already there) the key "HKLM\SYSTEM\CCS\Control\Session Manager\Debug Print Filter".
 Under this key, create a  value with the name "IHVDRIVER"  Set the value of this key equal to the DWORD value d.
 
+Then run this command to enable debug mode: `bcdedit -debug on`
+
 You must reboot for these changes to take effect.
-
-https://www.osronline.com/article.cfm?article=295
-
-Run this command to enable debug mode:
-
-`bcdedit -debug on`
 
 ##### Dokan sys
 You need to run this command at launch of Dokan (or Windows boot).
@@ -29,12 +25,32 @@ You need to run this command at launch of Dokan (or Windows boot).
 `dokanctl.exe /d 9`
 
 #### Get logs
-Download DbgView from Technet [here](https://technet.microsoft.com/en-us/library/bb896647.aspx).
-Enable kernel output with ctrl + K.
+Download [DbgView](https://technet.microsoft.com/en-us/library/bb896647.aspx).
+Enable kernel output with CTRL + K.
 
-You should now be able to see DokanFS output !
+You should now be able to see DokanFS output!
 
 #### Crash Report (BSOD)
 After a BSOD, a crash dump is going to be create.
 This file hold all the information of the crash and very helpful for debugging the driver.
-To get the crash report, you need to open the report with [WinDbg](https://msdn.microsoft.com/en-us/library/windows/hardware/ff551063%28v=vs.85%29.aspx) and run the command `!analyze -v`.
+To get the crash report, you need to open the report (C:\Windows\memory.dmp or C:\Windows\Minidump\LATEST.dmp) with [WinDbg](https://msdn.microsoft.com/en-us/library/windows/hardware/ff551063%28v=vs.85%29.aspx) and run the command `!analyze -v`.
+
+### Live Kernel Debugging
+Live kernel debugging has numerous advantages but a second computer is recommended. Bellow the step for kernel debugging a Virtual Machine where Dokan is running.
+
+On the Virtual Machine:
+ * Run `bcdedit /dbgsettings serial debugport:1 baudrate:115200`. Shutdown the VM.
+ * Add a Serial Port to the machine. For VirtualBox:
+  * Go to Machine Settings => Serials Ports => Port 1
+  * Check *Enable Serial Port*
+  * Keep *Port Number* to **COM1** and set *Port Mode* to **Host Device**.
+  * Check *Create Pipe*
+  * Enter the following Port Path: `\\.\pipe\dokandbg`.
+  * Save changes and power on the VM.
+
+On WinDbg:
+ * File => Kernel Debug (CTRL + K)
+ * Select COM tab
+ * Keep Baud Rate to 115200 and enter the following Port again: `\\.\pipe\dokandbg`
+ * Check *Pipe* and *Reconnect*.
+ * Confirm. After a while you should be connected to the VM and can now debug it remotely.
