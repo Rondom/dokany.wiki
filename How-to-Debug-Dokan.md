@@ -49,7 +49,7 @@ On the Virtual Machine:
   * Save changes and power on the VM.
 
 On WinDbg:
- * (Optional) Configure the symbols, File => Symbol File Path (CTRL + S) and enter the following value: `srv*C:\symbols\ms*http://msdl.microsoft.com/download/symbols`. Confirm.
+ * Configure the symbols, File => Symbol File Path (CTRL + S) and enter the following value: `srv*C:\symbols\ms*http://msdl.microsoft.com/download/symbols`. Confirm.
 It is also recommended to use Checked versions of the operating system to have more information.
  * File => Kernel Debug (CTRL + K)
  * Select *COM* tab
