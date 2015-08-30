@@ -50,7 +50,7 @@ On the Virtual Machine:
 
 On WinDbg:
  * File => Kernel Debug (CTRL + K)
- * Select COM tab
- * Keep Baud Rate to 115200 and enter the following Port again: `\\.\pipe\dokandbg`
+ * Select *COM* tab
+ * Keep *Baud Rate* to 115200 and enter the following *Port* again: `\\.\pipe\dokandbg`
  * Check *Pipe* and *Reconnect*.
  * Confirm. After a while you should be connected to the VM and can now debug it remotely.
