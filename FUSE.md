@@ -22,6 +22,7 @@ The table bellow describes the approximate mapping required if you attempt to po
 | fuse_operations::flush | DOKAN_OPERATIONS::FlushFileBuffers |
 | fuse_operations::readdir | DOKAN_OPERATIONS::FindFiles |
 | fuse_operations::utimens | DOKAN_OPERATIONS::SetFileAttributes |
+| fuse_operations::getattr | DOKAN_OPERATIONS::GetFileInformation |
 | fuse_operations::access | DOKAN_OPERATIONS::GetFileSecurity |
 | fuse_operations::unlink | DOKAN_OPERATIONS::DeleteFile |
 | fuse_operations::rmdir | DOKAN_OPERATIONS::DeleteDirectory |
