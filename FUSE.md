@@ -2,7 +2,7 @@
 Dokan Fuse is a wrapper library that makes Dokan compatible with FUSE API.
 Now available by default in main source repository and installers, Dokan Fuse comes from an original work of Alex Besogonov, fuse4win project.
 
-To use it, you only have to link with the static library *dokanfuse.lib*.
+To use it, you only have to link with the dynamic library *dokanfuse.dll*.
 
 ### TODO
  * Currently special entries '.' and '..' in walk_directory/walk_directory_getdir are not 
@@ -31,6 +31,9 @@ The table bellow describes the approximate mapping required if you attempt to po
 | fuse_operations::lock | DOKAN_OPERATIONS::LockFile <br /> DOKAN_OPERATIONS::UnlockFile |
 | fuse_operations::chmod <br /> fuse_operations::chown | DOKAN_OPERATIONS::SetFileSecurity |
 | fuse_operations::statfs | DOKAN_OPERATIONS::GetDiskFreeSpace <br /> DOKAN_OPERATIONS::GetVolumeInformation |
+
+## Note 
+ * When using Dokan FUSE API, you need to explicitly change all references of *struct stat* to *struct FUSE_STAT* if you don't use cygwin/msys2 64bits to compile(not even mingw in msys2). Otherwise you get stack overflows(with symptoms like drive appears and disappears quickly or even BSOD) because *struct stat* doesn't match the one used by Dokan FUSE library. To be safe, just change it regardless of what toolchain you're using. *struct FUSE_STAT* is defined in *fuse_win.h*, which is already included by *fuse.h*.  
 
 ## Using FUSE in other languages
 | Language | Project |
