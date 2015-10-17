@@ -33,7 +33,7 @@ The table bellow describes the approximate mapping required if you attempt to po
 | fuse_operations::statfs | DOKAN_OPERATIONS::GetDiskFreeSpace <br /> DOKAN_OPERATIONS::GetVolumeInformation |
 
 ## Important Note 
- * When using Dokan FUSE API, you need to explicitly change all references of *struct stat* to *struct FUSE_STAT* if you don't use cygwin/msys2 64bits to compile(not even mingw in msys2). Otherwise you get stack overflows(with symptoms like drive appears and disappears quickly or even BSOD) because *struct stat* doesn't match the one used by Dokan FUSE library. To be safe, just change it regardless of what toolchain you're using. *struct FUSE_STAT* is defined in *fuse_win.h*, which is already included by *fuse.h*.  
+ * If you use MSVC to compile your FUSE program you have to use *struct FUSE_STAT* instead of *struct stat* in the source code. The *dokanfuse.dll* distributed is compiled by MSVC, which means it's not compatible with other compilers for types used in other compilers are not all the same. If you use other compilers like cygwin gcc, you need to use the same toolchain to compile your own dokanfuse.dll and your FUSE program to make it compatible. Neglect of doing so will result in mysterious problems like stack overflows and BSOD.
 
 ## Using FUSE in other languages
 | Language | Project |
