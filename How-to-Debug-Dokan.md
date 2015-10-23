@@ -31,8 +31,8 @@ Enable kernel output with CTRL + K.
 You should now be able to see DokanFS output!
 
 #### Crash Report (BSOD)
-After a BSOD, a crash dump is going to be create.
-This file hold all the information of the crash and very helpful for debugging the driver.
+After a BSOD, a crash dump is going to be created.
+This file hold all the information of the crash and is very helpful for debugging the driver.
 To get the crash report, you need to open the report (C:\Windows\memory.dmp or C:\Windows\Minidump\LATEST.dmp) with [WinDbg](https://msdn.microsoft.com/en-us/library/windows/hardware/ff551063%28v=vs.85%29.aspx) and run the command `!analyze -v`.
 
 ### Live Kernel Debugging
