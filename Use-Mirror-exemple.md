@@ -29,6 +29,10 @@ Mount as network drive
 
 `mirror.exe /n /r C:\Users /l m`
 
+Mount as read only drive
+
+`mirror.exe /w /r C:\Users /l m`
+
 Enable debug output stderr
 
 `mirror.exe /d /s /r C:\Users /l m`
