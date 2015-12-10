@@ -3,7 +3,7 @@
 Recommended version is the [**latest release**](https://github.com/dokan-dev/dokany/releases/latest).
 This version is working on Windows 10, Windows 8.1, Windows 8, Windows 7, and related server editions.
 
-Be aware that versions >= 0.8.0 are incompatible with previous ones. Concretely, it means that if you attempt to use latest releases with an user file system driver that it is not aware of it, it will fail. For those oldies, please use these recommended version:
+Be aware that versions >= 0.8.0 are incompatible with previous ones. Concretely, it means that if you attempt to use latest releases with an user file system driver that it is not aware of it, it will fail. For those oldies, please use these versions:
  - [0.7.4](https://github.com/dokan-dev/dokany/releases/tag/v0.7.4) for Windows 10, Windows 8.1, Windows 8 and Windows 7
  - [0.6.0](https://github.com/dokan-dev/dokany/releases/tag/0.6.0) for Windows Vista and Windows XP
 
