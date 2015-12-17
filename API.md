@@ -29,11 +29,10 @@ Before file access operations (listing directory entries, reading file
 attributes, ...), file creation functions (OpenDirectory, CreateFile,
 ...) are always invoked. On other hand, the function Cleanup always
 gets called by the Dokan file system driver when the file is closed by
-the CloseHandle Windows API.  Each function should return 0 when the
-operation succeeds, otherwise it should return a negative value
-that represents error code. The error codes are negated Windows System
-Error Codes. For example, when CreateFile can't open a file, you
-should return -2 or -ERROR_FILE_NOT_FOUND.
+the CloseHandle Windows API.  Each function should return STATUS_SUCCESS when the
+operation succeeds, otherwise it should return NtStatus
+that represents Win32 error code (See [Mapping NT Status Error Codes to Win32 Error Codes]( https://support.microsoft.com/en-us/kb/113996). For example, when CreateFile can't open a file (Win32 error ERROR_FILE_NOT_FOUND), you
+should return STATUS_OBJECT_NAME_NOT_FOUND.
 
 The last parameter of each function is a DOKAN_FILE_INFO structure :
 
