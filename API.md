@@ -31,7 +31,7 @@ attributes, ...), file creation functions (OpenDirectory, CreateFile,
 gets called by the Dokan file system driver when the file is closed by
 the CloseHandle Windows API.  Each function should return STATUS_SUCCESS when the
 operation succeeds, otherwise it should return NtStatus
-that represents Win32 error code (See [Mapping NT Status Error Codes to Win32 Error Codes]( https://support.microsoft.com/en-us/kb/113996). For example, when CreateFile can't open a file (Win32 error ERROR_FILE_NOT_FOUND), you
+that represents Win32 error code (See [Mapping NT Status Error Codes to Win32 Error Codes]( https://support.microsoft.com/en-us/kb/113996)). For example, when CreateFile can't open a file (Win32 error ERROR_FILE_NOT_FOUND), you
 should return STATUS_OBJECT_NAME_NOT_FOUND.
 
 The last parameter of each function is a DOKAN_FILE_INFO structure :
@@ -91,9 +91,8 @@ should not change the variable. Note that setting the variable to TRUE
 when a directory is accessed is very important for the Dokan
 library. If it is not set correctly, the library does not know the
 operation is acting on a directory and many problems may occur.
-CreateFile should return ERROR_ALREADY_EXISTS (183) (not a negative number) when the
-CreationDisposition is CREATE_ALWAYS or OPEN_ALWAYS and the file under
-question has already existed. 
+CreateFile should call `SetLastError(ERROR_ALREADY_EXISTS);` when the
+CreationDisposition is CREATE_ALWAYS or OPEN_ALWAYS and the file requested already existed. 
 
 ```C
    int (*Cleanup) (
@@ -149,13 +148,13 @@ wildcard matching.
 
 ## Mounting
 ```C
-   #define DOKAN_OPTION_DEBUG       1 // ouput debug message
-   #define DOKAN_OPTION_STDERR      2 // ouput debug message to stderr
-   #define DOKAN_OPTION_ALT_STREAM  4 // use alternate stream
-   #define DOKAN_OPTION_KEEP_ALIVE  8 // use auto unmount
-   #define DOKAN_OPTION_NETWORK    16 // use network drive,
-                                      //you need to install Dokan network provider.
-   #define DOKAN_OPTION_REMOVABLE  32 // use removable drive
+   #define DOKAN_OPTION_DEBUG 1         // ouput debug message
+   #define DOKAN_OPTION_STDERR 2        // ouput debug message to stderr
+   #define DOKAN_OPTION_ALT_STREAM 4    // use alternate stream
+   #define DOKAN_OPTION_WRITE_PROTECT 8 // mount drive as write-protected.
+   #define DOKAN_OPTION_NETWORK 16	// use network drive, you need to
+                                        // install Dokan network provider.
+   #define DOKAN_OPTION_REMOVABLE 32    // use removable drive
 
    typedef struct _DOKAN_OPTIONS {
        USHORT  Version;  // Supported Dokan Version, ex. "530" (Dokan ver 0.5.3)
@@ -206,13 +205,15 @@ If the mount operation succeeds the return value is DOKAN_SUCCESS,
 otherwise following error code is returned.
 
 ```C
-   #define DOKAN_SUCCESS                0
-   #define DOKAN_ERROR                 -1 /* General Error */
-   #define DOKAN_DRIVE_LETTER_ERROR    -2 /* Bad Drive letter */
-   #define DOKAN_DRIVER_INSTALL_ERROR  -3 /* Can't install driver */
-   #define DOKAN_START_ERROR           -4 /* Driver says something is wrong */
-   #define DOKAN_MOUNT_ERROR           -5 /* Can't assign a drive letter or mount point */
-   #define DOKAN_MOUNT_POINT_ERROR     -6 /* Mount point is invalid */
+/* DokanMain returns error codes */
+#define DOKAN_SUCCESS 0
+#define DOKAN_ERROR -1                /* General Error */
+#define DOKAN_DRIVE_LETTER_ERROR -2   /* Bad Drive letter */
+#define DOKAN_DRIVER_INSTALL_ERROR -3 /* Can't install driver */
+#define DOKAN_START_ERROR -4          /* Driver something wrong */
+#define DOKAN_MOUNT_ERROR -5          /* Can't assign a drive letter or mount point */
+#define DOKAN_MOUNT_POINT_ERROR -6    /* Mount point is invalid */
+#define DOKAN_VERSION_ERROR -7        /* Requested an incompatible version */
 ```
 
 ## Unmounting
