@@ -1,4 +1,4 @@
-**To move your dokan legacy application (< 0.7.4) to Dokany >= 0.8.0:**
+**To move your dokan legacy application to Dokany >= 0.8.0:**
 * Change win32 errors to NTSTATUS. (More info and help [here](https://github.com/dokan-dev/dokany/pull/65#issuecomment-143542974))
 * Remove the KeepAlive option that no longer exist.
 * Add Mounted & Unmouted DokanOperation
@@ -8,3 +8,5 @@ DokanMapKernelToUserCreateFileFlags(
       FileAttributes, CreateOptions, CreateDisposition, &fileAttributesAndFlags,
       &creationDisposition);
 ```
+
+**Dokany 0.7.4 is the last version compatible with Dokan legacy. The 0.7.4 have a lots of fix that make it more stable than Dokan 0.6.0. You can use it if you don't want to update your code but Dokany does not maintain this version anymore..**
