@@ -6,9 +6,19 @@
  * All drivers, libraries and tools will be compiled. You can [install them](Installation#manual-installation).
 
 ## Build the installer
- * Download and install [NSIS 3.x](http://nsis.sourceforge.net/Download) (Nullsoft Scriptable Install System)
- * Navigate to *dokany\dokan_install* folder and right click on *install.nsi*, then select **Compile NSIS Script**.
- * Install file will be generated to *DokanInstall_x.x.x.exe*.
+ * Download and install [WiX](http://wixtoolset.org/releases/)
+ * Add the needed environment variables for installer signature (only needed for Release build)
+  * SIGNTOOL - Signtool.exe path (ex: C:\Program Files (x86)\Windows Kits\10\bin\x64\signtool.exe)
+  * CERTISSUER - Certificat issuer name
+  * ADDITIONALCERT - Your certificat path 
+ * Navigate to *dokany\dokan_wix* folder and launch `build.bat`.
+
+4 Installers are going to be generated:
+
+Version | Standard | Redist embedded 
+--- | --- | --- 
+Release | `DokanSetup.exe` | `DokanSetup_redist.exe`
+Debug | `DokanSetupDbg.exe` | `DokanSetupDbg_redist.exe`
 
 ## Signing
 Signing of user mode files is optional and can be done by any code-signing certificate. It is still recommended as few antivirus programs and company security policies will not allow unsigned file deployment.
