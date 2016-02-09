@@ -1,7 +1,7 @@
 **To move your dokan legacy application to Dokany >= 0.8.0:**
 * Change win32 errors to NTSTATUS. (More info and help [here](https://github.com/dokan-dev/dokany/pull/65#issuecomment-143542974))
 * Remove the KeepAlive option that no longer exist.
-* Add Mounted & Unmouted DokanOperation
+* Add Mounted & Unmouted DokanOperations
 * Use new CreateFile -> ZwCreateFile - To get CreateFile Parameters from ZwCreateFile, you simply need to call `DokanMapKernelToUserCreateFileFlags` like this:
 ```
 DokanMapKernelToUserCreateFileFlags(
