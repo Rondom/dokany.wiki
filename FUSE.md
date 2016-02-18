@@ -34,7 +34,7 @@ The table bellow describes the approximate mapping required if you attempt to po
 
 ## Important Note 
  * If you use MSVC to compile your FUSE program you have to use *struct FUSE_STAT* instead of *struct stat* in the source code. The *dokanfuse1.dll* distributed is compiled by MSVC, which means it's not compatible with other compilers for types used in other compilers are not all the same. The *cygdokanfuse1.dll* distributed is compiled by cygwin gcc.
-If you use other compilers like cygwin gcc, you need to use the same toolchain to compile your own dokanfuse.dll and your FUSE program to make it compatible. Neglect of doing so will result in mysterious problems like stack overflows and BSOD.
+You need to use the same toolchain to compile your own dokanfuse and your FUSE program to make it compatible. Neglect of doing so will result in mysterious problems like stack overflows and BSOD.
 
 For instance, to build fusexmp (mirror sample on libfuse) use the following command line:
 `gcc fusexmp.c -I/dokany/dokan_fuse/include -D_FILE_OFFSET_BITS=64 -L/dokany/dokan_fuse -lcygdokanfuse1`
