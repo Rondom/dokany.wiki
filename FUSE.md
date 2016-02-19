@@ -46,6 +46,7 @@ cd dokan_fuse/
 cmake .
 make
 ```
+Be aware that *cygdokanfuse1.dll* has dependencies to *cygwin1.dll*, *cyggcc_s-seh-1.dll* and *cygstdc++-6.dll*.
 
 As a sample, to build fusexmp (mirror sample on libfuse project or /samples/fuse_mirror/) use the following command line:
 ```
