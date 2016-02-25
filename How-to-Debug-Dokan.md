@@ -7,9 +7,9 @@ You can use `/d /s` options to enable debug output to stderr.
 ### Dokan Driver
 
 #### Enable logs
-Debug output are only enable in debug build. You will need to build yourself the debug version of the driver and install it.
+Debug output are only enable in debug build. You will need to install the debug version of dokan.
 
-We will need to enable DbgPrint Output into Windows and dokan sys.
+After we will need to enable DbgPrint Output into Windows and dokan sys.
 
 ##### Windows
 As explain on [OSROnline](https://www.osronline.com/article.cfm?article=295), open (or add, if it's not already there) the key "HKLM\SYSTEM\CCS\Control\Session Manager\Debug Print Filter".
