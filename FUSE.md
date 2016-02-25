@@ -4,13 +4,13 @@ Now available by default in main source repository and installers, Dokan Fuse co
 
 To use it, you only have to link with the dynamic library *dokanfuse.dll*.
 
-### TODO
+#### TODO
  * Currently special entries '.' and '..' in walk_directory/walk_directory_getdir are not 
 processed correctly. Particularly, they have incorrect timestamps. Fix this.
  * Try to emulate Unix permissions using Windows ACLs.
  * Fix symlink handling.
 
-## FUSE / Dokan map
+#### FUSE / Dokan map
 The table bellow describes the approximate mapping required if you attempt to port your FUSE application manually without Dokan Fuse.
 
 | FUSE | Dokan |
@@ -32,7 +32,7 @@ The table bellow describes the approximate mapping required if you attempt to po
 | fuse_operations::chmod <br /> fuse_operations::chown | DOKAN_OPERATIONS::SetFileSecurity |
 | fuse_operations::statfs | DOKAN_OPERATIONS::GetDiskFreeSpace <br /> DOKAN_OPERATIONS::GetVolumeInformation |
 
-## Rename & Remove issue
+#### Rename & Remove issue
 Depending of your FUSE implementation, it is posible that you have an error when you try to rename or remove a file.
 This is happening because Linux & Windows handle differently how a file is rename & removed. See
 https://github.com/dokan-dev/dokany/issues/178#issuecomment-187881947 for more informations.
@@ -40,10 +40,10 @@ https://github.com/dokan-dev/dokany/issues/178#issuecomment-187881947 for more i
 ## Compiler
 You need to use the same toolchain to compile your own dokanfuse and your FUSE program to make it compatible. Neglect of doing so will result in mysterious problems like stack overflows and BSOD.
 
-### MSVC
+#### MSVC
 If you use MSVC to compile your FUSE program you have to use *struct FUSE_STAT* instead of *struct stat* in the source code. The *dokanfuse1.dll* distributed is compiled by MSVC, which means it's not compatible with other compilers for types used in other compilers are not all the same.
 
-### Cygwin
+#### Cygwin
 The *cygdokanfuse1.dll* distributed is compiled by cygwin gcc.
 You can also build it yourself with:
 ```
