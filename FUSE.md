@@ -32,6 +32,11 @@ The table bellow describes the approximate mapping required if you attempt to po
 | fuse_operations::chmod <br /> fuse_operations::chown | DOKAN_OPERATIONS::SetFileSecurity |
 | fuse_operations::statfs | DOKAN_OPERATIONS::GetDiskFreeSpace <br /> DOKAN_OPERATIONS::GetVolumeInformation |
 
+## Rename & Remove issue
+Depending of your FUSE implementation, it is posible that you have an error when you try to rename or remove a file.
+This is happening because Linux & Windows handle differently how a file is rename & removed. See
+https://github.com/dokan-dev/dokany/issues/178#issuecomment-187881947 for more informations.
+
 ## Compiler
 You need to use the same toolchain to compile your own dokanfuse and your FUSE program to make it compatible. Neglect of doing so will result in mysterious problems like stack overflows and BSOD.
 
