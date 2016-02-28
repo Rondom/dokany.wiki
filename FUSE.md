@@ -57,6 +57,10 @@ As a sample, to build fusexmp (mirror sample on libfuse project or /samples/fuse
 ```
 gcc fusexmp.c -I/dokany/dokan_fuse/include -D_FILE_OFFSET_BITS=64 -L/dokany/dokan_fuse -lcygdokanfuse1
 ```
+Run
+```
+.\a.exe m //Mount a clone of C:\ into new M:\ device
+```
 
 ## Using FUSE in other languages
 | Language | Project |
