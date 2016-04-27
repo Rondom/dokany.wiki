@@ -232,6 +232,14 @@ This file *must* be copied to `%WINDIR%\system32` and you can register the provi
 
 Without this [Network Provider](https://msdn.microsoft.com/en-us/library/windows/desktop/aa378776%28v=vs.85%29.aspx), Windows Explorer will not handle well Virtual drives mounted as network share.
 
+## Testing your FileSystem
+You can test you filesystem by using different tools.
+Microsoft has his own tools like [Runkarr](https://msdn.microsoft.com/en-us/library/windows/hardware/hh998457%28v=vs.85%29.aspx), [ IFSTest](https://msdn.microsoft.com/en-us/library/gg607473%28v=vs.85%29.aspx) or [Device Fundamentals](https://msdn.microsoft.com/windows/hardware/drivers/develop/how-to-select-and-configure-the-device-fundamental-tests).
+
+There is also [WinFSTest](https://github.com/Liryna/winfstest), Dokany is automatically running it on the sample mirror at every commit with appveyor.
+
+For C# developpers, there is [DokanNet.Tests](https://github.com/dokan-dev/dokan-dotnet/tree/master/DokanNet.Tests) made by @viciousviper that currently only test C# Mirror sample but can easily be changed to test a C# Dokan FS.
+
 ## Misc
 If there are bugs in Dokan library or file system applications which
 use the library, you will get the Windows blue screen. Therefore, it
