@@ -12,8 +12,14 @@ Debug output are only enable in debug build. You will need to install the debug 
 After we will need to enable DbgPrint Output into Windows and dokan sys.
 
 ##### Windows
-As explain on [OSROnline](https://www.osronline.com/article.cfm?article=295), open (or add, if it's not already there) the key "HKLM\SYSTEM\CCS\Control\Session Manager\Debug Print Filter".
-Under this key, create a  value with the name "IHVDRIVER"  Set the value of this key equal to the DWORD value d.
+As explain on [OSROnline](https://www.osronline.com/article.cfm?article=295), you will need to create the key `Debug Print Filter` (if it already does not exist) and the DWORD `IHVDRIVER` = 0x0d.
+
+```
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Debug Print Filter]
+"IHVDRIVER"=dword:0000000d
+```
 
 Then run this command to enable debug mode: `bcdedit -debug on`
 
