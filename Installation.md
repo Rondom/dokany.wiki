@@ -46,7 +46,7 @@ After [build](Build), resulting binaries files are located on *Win32* and *x64* 
 
 Alternatively for Dokan driver service you can use *sc* command:
 ```
-sc create dokan type= kernel binPath= system32\drivers\dokan.sys
+sc create dokan type= kernel binPath= system32\drivers\dokan1.sys
 sc start dokan
 ```
  * Run `dokanctl.exe /i n`. this will register the Dokan Network Provider.
