@@ -216,7 +216,7 @@ Dokan options are as follows:
     A mount point. Either a "M:\" drive letter or a "C:\mount\dokan" directory
     (needs to be empty) in NTFS.
  * UNCName:
-    A UNC Name for the [Network Redirector](https://msdn.microsoft.com/en-us/library/windows/hardware/ff556761(v=vs.85).aspx)
+    UNC Name for the [Network Redirector](https://msdn.microsoft.com/en-us/library/windows/hardware/ff556761(v=vs.85).aspx)
 
 ## Unmounting
 File system can be unmounted by calling the function DokanUnmount or
