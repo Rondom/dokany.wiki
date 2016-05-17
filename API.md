@@ -37,14 +37,22 @@ should return STATUS_OBJECT_NAME_NOT_FOUND.
 The last parameter of each function is a DOKAN_FILE_INFO structure :
 
 ```C
-   typedef struct _DOKAN_FILE_INFO {
+typedef struct _DOKAN_FILE_INFO {
+  ULONG64 Context;             // FileSystem can store anything here
+  ULONG64 DokanContext;        // Used internally, never modify
+  PDOKAN_OPTIONS DokanOptions; // A pointer to DOKAN_OPTIONS
+                               // which was passed to DokanMain.
+  ULONG ProcessId;     // process id for the thread that originally requested a
+                       // given I/O operation
+  UCHAR IsDirectory;   // requesting a directory file
+  UCHAR DeleteOnClose; // Delete on when "cleanup" is called
+  UCHAR PagingIo;      // Read or write is paging IO.
+  UCHAR SynchronousIo; // Read or write is synchronous IO.
+  UCHAR Nocache;
+  UCHAR WriteToEndOfFile; //  If true, write to the current end of file instead
+                          //  of Offset parameter.
 
-       ULONG64 Context;
-       ULONG64 DokanContext;
-       ULONG   ProcessId;
-       BOOL    IsDirectory;
-
-   } DOKAN_FILE_INFO, *PDOKAN_FILE_INFO;
+} DOKAN_FILE_INFO, *PDOKAN_FILE_INFO;
 ```
 
 Each file handle from user mode is associated with a DOKAN_FILE_INFO
@@ -155,6 +163,9 @@ wildcard matching.
    #define DOKAN_OPTION_NETWORK 16	// use network drive, you need to
                                         // install Dokan network provider.
    #define DOKAN_OPTION_REMOVABLE 32    // use removable drive
+   #define DOKAN_OPTION_MOUNT_MANAGER 64 // use mount manager
+   #define DOKAN_OPTION_CURRENT_SESSION 128 // mount the drive on current session only
+   #define DOKAN_OPTION_FILELOCK_USER_MODE 256 // FileLock in User Mode
 
    typedef struct _DOKAN_OPTIONS {
        USHORT  Version;  // Supported Dokan Version, ex. "530" (Dokan ver 0.5.3)
@@ -163,6 +174,10 @@ wildcard matching.
        ULONG64 GlobalContext;  // FileSystem can use this variable
        LPCWSTR MountPoint;  // mount point "M:\" (drive letter) or
                             // "C:\mount\dokan" (path in NTFS)
+       LPCWSTR UNCName;    // UNC provider name
+       ULONG Timeout;      // IrpTimeout in milliseconds
+       ULONG AllocationUnitSize; // Device allocation size
+       ULONG SectorSize;         // Device sector size
    } DOKAN_OPTIONS, *PDOKAN_OPTIONS;
 
    int DOKANAPI DokanMain(
@@ -182,11 +197,11 @@ different execution contexts.
 
 Dokan options are as follows:
 
- * Version :
+ * Version:
     The version of Dokan library. You have to set a supported version.
     Dokan library may change the behavior based on this version number.
     ie. 530 (Dokan 0.5.3)
- * ThreadCount :
+ * ThreadCount:
     The number of threads internally used by the Dokan library.
     If this value is set to 0, default value will be used.
     When debugging the file system, file system application should
@@ -194,26 +209,14 @@ Dokan options are as follows:
     multithreading.
  * Options :
     A bitwise-or combination of DOKAN_OPTION_* constants.
- * GlobalContext :
+ * GlobalContext:
     Your filesystem can use this variable to store a mount specific
     structure.
- * MountPoint :
+ * MountPoint:
     A mount point. Either a "M:\" drive letter or a "C:\mount\dokan" directory
     (needs to be empty) in NTFS.
-
-If the mount operation succeeds the return value is DOKAN_SUCCESS,
-otherwise following error code is returned.
-
-```C
-/* DokanMain returns error codes */
-#define DOKAN_SUCCESS 0
-#define DOKAN_ERROR -1                /* General Error */
-#define DOKAN_DRIVE_LETTER_ERROR -2   /* Bad Drive letter */
-#define DOKAN_DRIVER_INSTALL_ERROR -3 /* Can't install driver */
-#define DOKAN_START_ERROR -4          /* Driver something wrong */
-#define DOKAN_MOUNT_ERROR -5          /* Can't assign a drive letter or mount point */
-#define DOKAN_MOUNT_POINT_ERROR -6    /* Mount point is invalid */
-#define DOKAN_VERSION_ERROR -7        /* Requested an incompatible version */
+ * UNCName:
+    A UNC Name for the [Network Redirector](https://msdn.microsoft.com/en-us/library/windows/hardware/ff556761(v=vs.85).aspx)
 ```
 
 ## Unmounting
@@ -230,7 +233,9 @@ User may use command line to unmount file system like this:
 If mounting is done with DOKAN_OPTION_NETWORK, you need Dokan Network Provider for it to work correctly.
 This file *must* be copied to `%WINDIR%\system32` and you can register the provider on your system with `dokanctl.exe /i n` command.
 
-Without this [Network Provider](https://msdn.microsoft.com/en-us/library/windows/desktop/aa378776%28v=vs.85%29.aspx), Windows Explorer will not handle well Virtual drives mounted as network share.
+Without this [Network Provider](https://msdn.microsoft.com/en-us/library/windows/desktop/aa378776%28v=vs.85%29.aspx), Windows Explorer will not handle well Virtual drives mounted as network share and your drive could appears disconnected.
+
+If Network Redirector is setup by setting up an UNC Name, Dokan Network Provider will assign UNC Name to the drive label automatically.
 
 ## Testing your FileSystem
 You can test you filesystem by using different tools.
