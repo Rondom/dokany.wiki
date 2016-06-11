@@ -33,3 +33,16 @@ Bcdedit.exe -set TESTSIGNING ON
 //Reboot computer to enable the changes
 ```
 If you don't want to purchase a kernel code-signing certificate, you can [download](https://github.com/dokan-dev/dokany/releases) and use released signed binaries version of Dokan.
+
+## User Snapshot
+
+At each commit on the repository, Appveyor is building a Dokan installer that can be used for testing.
+The installer can be found in the `Artifacts` tab of the build like [here](https://ci.appveyor.com/project/Maxhy/dokany/build/1.0.0-595/job/8ijit6j59gdua1pn/artifacts)
+
+The installer is self signed with certificates that you can find in cert folder.
+To run correctly the installer, you will need the first time to install the Dokan self signed certificates
+```
+cd dokany
+Powershell.exe -executionpolicy remotesigned -File .\cert\dokan-import.ps1
+//reboot computer before running dokan installer
+```
