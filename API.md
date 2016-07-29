@@ -2,6 +2,7 @@
 ## API Wrapping
 The following C/C++ API described on this page was wrapped in several languages so you don't have to do it again if developing in a high level language. See the list bellow:
  * [DotNet](https://github.com/dokan-dev/dokan-dotnet)
+ * [Go](https://godoc.org/github.com/keybase/kbfs/dokan)
  * [Java](https://github.com/dokan-dev/dokan-java)
  * [Delphi](https://github.com/dokan-dev/dokan-delphi)
  * [Ruby](https://github.com/dokan-dev/dokan-ruby)
