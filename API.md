@@ -3,10 +3,11 @@
 The following C/C++ API described on this page was wrapped in several languages so you don't have to do it again if developing in a high level language. See the list bellow:
  * [DotNet](https://github.com/dokan-dev/dokan-dotnet)
  * [Go](https://godoc.org/github.com/keybase/kbfs/dokan)
+ * [Python](https://github.com/PyFilesystem/pyfilesystem)
+ * [FUSE](FUSE)
  * [Java](https://github.com/dokan-dev/dokan-java)
  * [Delphi](https://github.com/dokan-dev/dokan-delphi)
  * [Ruby](https://github.com/dokan-dev/dokan-ruby)
- * [FUSE](FUSE)
 
 ## How to create your file systems
 To create a file system, an application needs to implement functions in
