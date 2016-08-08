@@ -244,7 +244,7 @@ Microsoft has his own tools like [Runkarr](https://msdn.microsoft.com/en-us/libr
 
 There is also [WinFSTest](https://github.com/Liryna/winfstest), Dokany is automatically running it on the sample mirror at every commit with appveyor.
 
-For C# developpers, there is [DokanNet.Tests](https://github.com/dokan-dev/dokan-dotnet/tree/master/DokanNet.Tests) made by @viciousviper that currently only test C# Mirror sample but can easily be changed to test a C# Dokan FS.
+For C# developers, there is [DokanNet.Tests](https://github.com/dokan-dev/dokan-dotnet/tree/master/DokanNet.Tests) made by @viciousviper that currently only test C# Mirror sample but can easily be changed to test a C# Dokan FS.
 
 ## Misc
 If there are bugs in Dokan library or file system applications which
