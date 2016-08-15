@@ -9,27 +9,25 @@ Be aware that versions >= 0.8.0 are incompatible with previous ones. Concretely,
 
 ## Components of the Library
 When the installer executes, it will install Dokan file system driver
-(dokan.sys), register Dokan mount service (mounter.exe) and several
+(dokan1.sys), register Dokan mount service (mounter.exe) and several
 libraries. The detailed list of files installed is as follows:
 
 ### System global
- * **SystemFolder\dokan.dll**
+ * **SystemFolder\dokan1.dll**
    Dokan user mode library
- * **SystemFolder\dokannp.dll**
+ * **SystemFolder\dokannp1.dll**
    Dokan Network Provider
- * **SystemFolder\drivers\dokan.sys**
+ * **SystemFolder\drivers\dokan1.sys**
    Dokan File System Driver
 
 ### Program Files x86 / x64
- * **ProgramFilesFolder\Dokan\DokanLibrary\mounter.exe**
-   Dokan mounter service
  * **ProgramFilesFolder\Dokan\DokanLibrary\dokanctl.exe**
    Dokan control program
- * **ProgramFilesFolder\Dokan\DokanLibrary\dokan.lib**
+ * **ProgramFilesFolder\Dokan\DokanLibrary\dokan1.lib**
    Dokan import library
  * **ProgramFilesFolder\Dokan\DokanLibrary\dokan.h**
    Dokan library header
- * **ProgramFilesFolder\Dokan\DokanLibrary\dokanfuse.lib**
+ * **ProgramFilesFolder\Dokan\DokanLibrary\dokanfuse1.lib**
    Dokan Fuse static library
  * **ProgramFilesFolder\Dokan\DokanLibrary\README.url**
    Dokan documentation link
@@ -39,15 +37,8 @@ It is required to restart your computer after uninstallation.
 
 ## Manual installation
 After [build](Build), resulting binaries files are located on *Win32* and *x64* folders.
- * First, copy the driver file *dokan.sys* to `%WINDIR%\system32\drivers`. The driver file is specific to a Windows installation, for Windows 8.1 64-bit you will have to copy the file `x64\Win8.1Release\dokan.sys` for instance.
- * Then copy Dokan Library *dokan.dll* and Dokan Network Provider *dokannp.dll* from `x64\Release` to `%WINDIR%\system32` so it can be called globally by any application (otherwise you will have to put it side-by-side to your application).
+ * First, copy the driver file *dokan.sys* to `%WINDIR%\system32\drivers`. The driver file is specific to a Windows installation, for Windows 8.1 64-bit you will have to copy the file `x64\Win8.1Release\dokan1.sys` for instance.
+ * Then copy Dokan Library *dokan.dll* and Dokan Network Provider *dokannp1.dll* from `x64\Release` to `%WINDIR%\system32` so it can be called globally by any application (otherwise you will have to put it side-by-side to your application).
  * To run dokan, you will need Packages redistribuables Visual C++. If you have build with Visual Studio 2015, you can download it [here](https://www.microsoft.com/en-us/download/details.aspx?id=48145).
- * Move to `x64\Release`, then install Dokan services with `dokanctl.exe /i a`. This will install the Dokan driver service and Dokan mounter service ; it is similar to `dokanctl.exe /i d` and `dokanctl.exe /i s`.
-
-Alternatively for Dokan driver service you can use *sc* command:
-```
-sc create dokan type= kernel binPath= system32\drivers\dokan1.sys
-sc start dokan
-```
- * Run `dokanctl.exe /i n`. this will register the Dokan Network Provider.
- * Develop your file system and [mount it](API#mounting).
+ * Move to `x64\Release`, then install Dokan driver with `dokanctl.exe /i d` and Dokan network provider with `dokanctl.exe /i n` if you want to mount network drive.
+ * Develop your file system and [mount it](https://dokan-dev.github.io/dokany-doc/html/).
